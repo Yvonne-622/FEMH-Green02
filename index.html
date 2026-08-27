@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>亞東紀念醫院 綠色採購與申報實務指引</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        femh: {
+                            50: '#eefbf4',
+                            100: '#d5f6e2',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            dark: '#005a36'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', 'Noto Sans TC', sans-serif; background-color: #f8fafc; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .active-tab { background-color: #047857; color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .tab-btn { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-lg shadow-xl flex items-center space-x-3 pointer-events-none">
+        <i id="toast-icon" class="fas fa-check-circle text-emerald-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">提示訊息</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-femh- dark bg-emerald-800 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-2 rounded-lg text-emerald-800 font-bold flex items-center justify-center shadow-inner">
+                    <i class="fas fa-leaf text-xl text-emerald-600"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-emerald-200 tracking-wider uppercase font-semibold"> Far Eastern Memorial Hospital</div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight">亞東紀念醫院 綠色採購與申報實務指引</h1>
+                </div>
+            </div>
+            <div class="mt-2 sm:mt-0 flex items-center space-x-2">
+                <span class="bg-emerald-700 text-emerald-100 text-xs px-3 py-1 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                    <i class="fas fa-shield-halved text-xs"></i> 永續發展辦公室 / 總務處
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+        
+        <!-- Navigation Tabs Bar -->
+        <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-200 mb-6 overflow-x-auto custom-scrollbar">
+            <div class="flex space-x-1 sm:space-x-2 min-w-max">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active-tab px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-book-open"></i>
+                    <span>一、指引總覽與意義</span>
+                </button>
+                <button onclick="switchTab('categories')" id="tab-categories" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-tags"></i>
+                    <span>二、認可範疇與對照表</span>
+                </button>
+                <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-tasks"></i>
+                    <span>三、自我檢核表</span>
+                </button>
+                <button onclick="switchTab('erp')" id="tab-erp" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-desktop"></i>
+                    <span>四、ERP系統檢核模擬</span>
+                </button>
+                <button onclick="switchTab('templates')" id="tab-templates" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-file-contract"></i>
+                    <span>五、評選規範與條款範本</span>
+                </button>
+                <button onclick="switchTab('simulator')" id="tab-simulator" class="tab-btn text-slate-600 hover:bg-slate-100 px-4 py-2.5 rounded-lg text-sm font-medium flex items-center space-x-2">
+                    <i class="fas fa-calculator"></i>
+                    <span>六、採購金額試算器</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="content-overview" class="tab-content space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-700 text-white rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-white">
+                    <i class="fas fa-hospital text-9xl"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-3">
+                    <span class="bg-emerald-500/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-400/30">
+                        淨零轉型 × ESG 永續醫療
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold">亞東紀念醫院 綠色採購實務指引</h2>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+                        本指引旨在協助院內同仁瞭解環境部推動之「綠色採購」政策，明確掌握綠色產品認定標準、申報範疇及院內常見採購品項，並提供實務檢核表與供應商評選規範，以提升本院綠色採購績效，落實醫療體系淨零轉型目標。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5 Core Principles Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm text-center space-y-1 hover:border-emerald-500 transition-all">
+                    <div class="w-10 h-10 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg"><i class="fas fa-smog-slash"></i></div>
+                    <div class="font-bold text-slate-800 text-sm">低污染</div>
+                    <div class="text-xs text-slate-500">降低環境有害負荷</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm text-center space-y-1 hover:border-emerald-500 transition-all">
+                    <div class="w-10 h-10 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg"><i class="fas fa-recycle"></i></div>
+                    <div class="font-bold text-slate-800 text-sm">可回收</div>
+                    <div class="text-xs text-slate-500">促進資源循環再利用</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm text-center space-y-1 hover:border-emerald-500 transition-all">
+                    <div class="w-10 h-10 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg"><i class="fas fa-box-open"></i></div>
+                    <div class="font-bold text-slate-800 text-sm">省資源</div>
+                    <div class="text-xs text-slate-500">減少原料包材過度消耗</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm text-center space-y-1 hover:border-emerald-500 transition-all">
+                    <div class="w-10 h-10 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg"><i class="fas fa-bolt"></i></div>
+                    <div class="font-bold text-slate-800 text-sm">省能源</div>
+                    <div class="text-xs text-slate-500">提升能效降低用電量</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm text-center space-y-1 hover:border-emerald-500 transition-all col-span-2 md:col-span-1">
+                    <div class="w-10 h-10 mx-auto bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center text-lg"><i class="fas fa-flask"></i></div>
+                    <div class="font-bold text-slate-800 text-sm">低毒性</div>
+                    <div class="text-xs text-slate-500">保障醫療空間無毒安全</div>
+                </div>
+            </div>
+
+            <!-- Key Strategic Meanings & Platform -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Strategic Meanings -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i class="fas fa-bullseye text-emerald-600"></i> 亞東醫院推動綠色採購的意義
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-emerald-100 text-emerald-700 p-1 rounded text-xs"><i class="fas fa-cloud-arrow-down"></i></div>
+                            <div>
+                                <span class="font-semibold text-slate-800 text-sm">降低溫室氣體排放（範疇三）：</span>
+                                <p class="text-slate-600 text-xs mt-0.5">醫院運作所需的耗材與設備採購占醫院碳足跡比重極高，綠色採購是降低供應鏈範疇三（Scope 3）排放量的關鍵手段。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-emerald-100 text-emerald-700 p-1 rounded text-xs"><i class="fas fa-award"></i></div>
+                            <div>
+                                <span class="font-semibold text-slate-800 text-sm">提升 ESG 評比與社會責任：</span>
+                                <p class="text-slate-600 text-xs mt-0.5">環境部積極推動民間企業與財團法人醫院參與綠色採購申報，成果作為醫療財團法人永續報告書（ESG Report）之關鍵指標。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <div class="mt-1 bg-emerald-100 text-emerald-700 p-1 rounded text-xs"><i class="fas fa-trophy"></i></div>
+                            <div>
+                                <span class="font-semibold text-slate-800 text-sm">榮譽表揚與申報管道：</span>
+                                <p class="text-slate-600 text-xs mt-0.5">本院透過環境部「民間企業及團體綠色採購申報平臺」進行申報，每年達標單位可獲環境部頒發綠色採購績優獎項。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Reporting Process Overview -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-3">
+                        <i class="fas fa-sitemap text-emerald-600"></i> 民間企業及團體申報作業四步驟
+                    </h3>
+                    <div class="relative space-y-4 before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-emerald-100">
+                        <div class="relative flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow z-10">1</div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex-grow text-xs font-semibold text-slate-700">
+                                採購需求提出（評估綠色產品規格）
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow z-10">2</div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex-grow text-xs font-semibold text-slate-700">
+                                確認產品證書有效性（查詢資料庫字號）
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow z-10">3</div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex-grow text-xs font-semibold text-slate-700">
+                                驗收與取得憑證（實品標章與發票明細對齊）
+                            </div>
+                        </div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow z-10">4</div>
+                            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex-grow text-xs font-semibold text-slate-700">
+                                登入民間平臺申報（統一窗口登錄備查）
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-800 flex items-center justify-between">
+                        <span class="font-medium"><i class="fas fa-globe mr-1"></i> 環境部「淨零綠生活資訊網」平臺</span>
+                        <a href="https://greenlifestyle.moenv.gov.tw" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 text-white px-2.5 py-1 rounded text-xs hover:bg-emerald-800 transition">
+                            前往平臺 <i class="fas fa-external-link-alt text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CATEGORIES & MATRIX -->
+        <div id="content-categories" class="tab-content hidden space-y-6">
+            
+            <!-- Category Badges Info -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-xl border-t-4 border-emerald-600 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-sm">第一類環保產品</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded font-semibold">環保標章</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        「一片綠葉包裹著純潔地球」官方標章。經生命週期評估，為綠色申報優先採計項目。
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-t-4 border-teal-600 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-sm">第二類環保產品</span>
+                        <span class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded font-semibold">驗證認可</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        經政府認可之第三方驗證機構評估，證明製造或使用過程符合低毒性、再生料等指標。
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-t-4 border-sky-600 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-sm">第三類及國家級標章</span>
+                        <span class="bg-sky-100 text-sky-800 text-xs px-2 py-0.5 rounded font-semibold">多項認證</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        包含節能標章、省水標章、綠建材標章、碳足跡標籤、台灣木材標章、有機/CAS農產品等。
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border-t-4 border-indigo-600 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-sm">綠色服務與循環採購</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-0.5 rounded font-semibold">創新服務</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        以租賃代購買（影印機/電腦/照明服務）、綠色旅遊、環保標章旅宿及綠色餐廳供餐。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Search and Matrix Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Table Controls Header -->
+                <div class="p-5 border-b border-slate-200 bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-list-check text-emerald-600"></i> 院內常見綠色採購品項對照表
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">提供各部門（總務、資訊、資材、工程等）請購前快速查詢規格需求</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                        <!-- Search Box -->
+                        <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
+                            <i class="fas fa-search absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                            <input type="text" id="procurement-search" placeholder="搜尋品項、部門或認證..." oninput="filterProcurementTable()" class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <!-- Department Filter -->
+                        <select id="department-filter" onchange="filterProcurementTable()" class="text-xs bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="ALL">所有部門 / 類別</option>
+                            <option value="資訊 / 總務">資訊 / 總務</option>
+                            <option value="行政 / 辦公">行政 / 辦公</option>
+                            <option value="機電 / 總務">機電 / 總務</option>
+                            <option value="清潔 / 衛浴">清潔 / 衛浴</option>
+                            <option value="營建 / 修繕">營建 / 修繕</option>
+                            <option value="營養 / 膳食">營養 / 膳食</option>
+                            <option value="差旅 / 活動">差旅 / 活動</option>
+                            <option value="車輛管理">車輛管理</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="py-3 px-4 w-32">部門 / 類別</th>
+                                <th class="py-3 px-4">常見採購品項</th>
+                                <th class="py-3 px-4">建議選購之綠色產品認證標章</th>
+                                <th class="py-3 px-4 w-28">申報採計別</th>
+                            </tr>
+                        </thead>
+                        <tbody id="procurement-table-body" class="divide-y divide-slate-200 text-slate-600">
+                            <!-- Rows will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Medical Devices Special Note -->
+                <div class="p-4 bg-amber-50 border-t border-amber-200 text-amber-900 text-xs flex items-start gap-3">
+                    <i class="fas fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+                    <div>
+                        <span class="font-bold">醫療專用耗材特別備註：</span>
+                        目前醫療器材（如針筒、紗布、管路等）多數未納入一般環保標章範疇，但若廠商能提供 <span class="font-semibold underline">ISO 14067 碳足跡證明</span>、採用<span class="font-semibold underline">可回收包材</span>或<span class="font-semibold underline">無毒材質</span>，可於本院綠色供應鏈管理中特別註記並作為評選加分項。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: CHECKLIST -->
+        <div id="content-checklist" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-clipboard-check text-emerald-600"></i> 院內綠色採購自我檢核表（Interactive Checklist）
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">請請購單位與採購人員於執行採購時，依據三個階段逐項檢核核對。</p>
+                    </div>
+                    <!-- Checklist Progress -->
+                    <div class="flex items-center space-x-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200 min-w-max">
+                        <div class="text-xs font-semibold text-slate-600">完成進度：</div>
+                        <div class="w-28 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="checklist-progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="checklist-progress-text" class="text-xs font-bold text-emerald-700">0 / 8 (0%)</span>
+                    </div>
+                </div>
+
+                <!-- Stage 1 -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg border border-emerald-100">
+                        <i class="fas fa-magnifying-glass"></i> 階段一：採購前評估
+                    </h4>
+                    <div class="space-y-2 pl-2">
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">需求確認：</span> 採購項目是否屬於環境部認定之綠色產品範疇（環保/節能/省水/綠建材等標章）？
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">證書效期確認：</span> 是否已至「淨零綠生活資訊網」或相關標章資料庫查詢，確認廠商提供之證書字號在<strong class="text-emerald-700">有效期限內</strong>？
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">優先規格設定：</span> 是否已於請購規格中明確敘明「需具備有效之綠色標章證明」？
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 bg-teal-50 text-teal-800 px-3 py-2 rounded-lg border border-teal-100">
+                        <i class="fas fa-file-signature"></i> 階段二：採購與簽約
+                    </h4>
+                    <div class="space-y-2 pl-2">
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">報價單註記：</span> 廠商報價單上是否明確標示產品廠牌、型號及標章證書字號？
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">條款納入：</span> 採購契約或訂購單是否已加入「供應商綠色承諾與標章有效性保障條款」？
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 bg-sky-50 text-sky-800 px-3 py-2 rounded-lg border border-sky-100">
+                        <i class="fas fa-box-check"></i> 階段三：驗收與憑證留存
+                    </h4>
+                    <div class="space-y-2 pl-2">
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">實品標章查驗：</span> 驗收時，產品本體或外包裝上是否印有綠色標章圖樣？
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">發票明細對齊：</span> 發票、送貨單或憑證上的品名/型號是否與證書一致（便於申報勾稽）？
+                            </div>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="chk-item rounded text-emerald-600 focus:ring-emerald-500 mt-0.5" onchange="updateChecklistProgress()">
+                            <div class="text-xs text-slate-700">
+                                <span class="font-semibold text-slate-800">資料歸檔：</span> 將「發票影本」、「標章證書影本」及「驗收紀錄」移交申報窗口備查。
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Checklist Control Buttons -->
+                <div class="flex justify-end space-x-3 border-t border-slate-100 pt-4">
+                    <button onclick="resetChecklist()" class="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-semibold hover:bg-slate-100 transition">
+                        <i class="fas fa-rotate-left mr-1"></i> 重置檢核表
+                    </button>
+                    <button onclick="copyChecklistResult()" class="px-4 py-2 bg-emerald-700 text-white rounded-lg text-xs font-semibold hover:bg-emerald-800 transition shadow">
+                        <i class="fas fa-copy mr-1"></i> 複製檢核結果摘要
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: ERP MOCKUP -->
+        <div id="content-erp" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-laptop-code text-emerald-600"></i> 院內 ERP 請購系統流程檢核與提示語設計
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">
+                        為落實源頭管理，於院內 ERP / 電腦化請購系統「請購單填報」與「資材審核」介面加入自動化檢核機制。請點選下方不同階段查看模擬提示。
+                    </p>
+                </div>
+
+                <!-- Stage Selector Tabs for ERP -->
+                <div class="flex space-x-2 border-b border-slate-200 pb-2">
+                    <button onclick="switchErpStage('A')" id="btn-erp-A" class="erp-stage-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white">
+                        【階段 A】請購單位填單時
+                    </button>
+                    <button onclick="switchErpStage('B')" id="btn-erp-B" class="erp-stage-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        【階段 B】資材/採購審核時
+                    </button>
+                    <button onclick="switchErpStage('C')" id="btn-erp-C" class="erp-stage-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        【階段 C】驗收與會計報支時
+                    </button>
+                </div>
+
+                <!-- ERP Mock Interface UI Container -->
+                <div class="bg-slate-900 rounded-xl p-5 text-slate-200 font-mono text-xs shadow-inner space-y-4">
+                    <!-- Top Window Bar -->
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3 text-slate-400">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                            <span class="ml-2 font-semibold text-slate-300">FEMH ERP System v4.2 - 綠色採購自動化防呆模組</span>
+                        </div>
+                        <span id="erp-current-badge" class="bg-emerald-900 text-emerald-300 px-2 py-0.5 rounded text-[10px]">階段 A 模擬</span>
+                    </div>
+
+                    <!-- ERP Simulation Content -->
+                    <div id="erp-display-area" class="space-y-4">
+                        <!-- Content dynamically rendered -->
+                    </div>
+                </div>
+
+                <!-- Copy Prompt Button -->
+                <div class="flex justify-between items-center text-xs text-slate-500">
+                    <span>💡 可直接將此提示文案提供予院內資訊處進行 ERP 介面程式撰寫。</span>
+                    <button onclick="copyCurrentErpPrompt()" class="bg-slate-800 text-white px-3 py-1.5 rounded-lg hover:bg-slate-900 transition flex items-center gap-1">
+                        <i class="fas fa-copy"></i> 複製目前階段提示文案
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: TEMPLATES -->
+        <div id="content-templates" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-file-contract text-emerald-600"></i> 供應商評選說明、合約條款與告知信範本
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">提供資材採購單位點選複製標準文案，用於招標文件（RFP）、採購合約與供應商告知。</p>
+                </div>
+
+                <!-- Template Category Tabs -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button onclick="switchTemplate('rfp')" id="btn-tpl-rfp" class="tpl-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition">
+                        <div class="font-bold text-emerald-900 text-xs flex items-center justify-between">
+                            1. RFP 評選特別規範範本
+                            <i class="fas fa-chevron-right text-emerald-600"></i>
+                        </div>
+                        <p class="text-[11px] text-emerald-700 mt-1">招標須知與需求說明書（加分機制 5%~10%）</p>
+                    </button>
+
+                    <button onclick="switchTemplate('contract')" id="btn-tpl-contract" class="tpl-btn p-3 rounded-xl border border-slate-200 text-left hover:border-emerald-400 transition">
+                        <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                            2. 採購合約綠色條款範本
+                            <i class="fas fa-chevron-right text-slate-400"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">標章真實性保障、包材減量與碳盤查配合</p>
+                    </button>
+
+                    <button onclick="switchTemplate('supplier-letter')" id="btn-tpl-supplier-letter" class="tpl-btn p-3 rounded-xl border border-slate-200 text-left hover:border-emerald-400 transition">
+                        <div class="font-bold text-slate-800 text-xs flex items-center justify-between">
+                            3. 給供應商告知信函範本
+                            <i class="fas fa-chevron-right text-slate-400"></i>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1">綠色供應鏈倡議暨綠色標章配合告知信</p>
+                    </button>
+                </div>
+
+                <!-- Template Preview Box -->
+                <div class="relative bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-3">
+                    <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                        <span id="tpl-title-display" class="font-bold text-slate-800 text-sm">【規範名稱】亞東紀念醫院供應商綠色採購評選特別規範</span>
+                        <button onclick="copyActiveTemplate()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 py-1.5 rounded-lg font-semibold shadow transition flex items-center gap-1">
+                            <i class="fas fa-copy"></i> 複製範本內文
+                        </button>
+                    </div>
+
+                    <pre id="tpl-content-display" class="whitespace-pre-wrap font-sans text-xs text-slate-700 leading-relaxed bg-white p-4 rounded-lg border border-slate-200 max-h-96 overflow-y-auto custom-scrollbar">
+                    </pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: CALCULATOR / SIMULATOR -->
+        <div id="content-simulator" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-calculator text-emerald-600"></i> 綠色採購金額申報模擬試算器
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">輸入採購品項與金額，即時計算單位綠色採購比率與綠色採購績效達標評核。</p>
+                    </div>
+                </div>
+
+                <!-- Calculator Dashboard Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <div class="text-xs text-slate-500 font-semibold uppercase">採購總金額 (NT$)</div>
+                        <div id="stat-total-amount" class="text-xl font-bold text-slate-800 mt-1">$ 0</div>
+                    </div>
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200 text-center">
+                        <div class="text-xs text-emerald-700 font-semibold uppercase">符合綠色採購總金額 (NT$)</div>
+                        <div id="stat-green-amount" class="text-xl font-bold text-emerald-700 mt-1">$ 0</div>
+                    </div>
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-200 text-center">
+                        <div class="text-xs text-teal-700 font-semibold uppercase">綠色採購達成比率 (%)</div>
+                        <div id="stat-green-ratio" class="text-xl font-bold text-teal-700 mt-1">0 %</div>
+                    </div>
+                </div>
+
+                <!-- Add New Item Form -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="font-bold text-xs text-slate-800"><i class="fas fa-plus-circle text-emerald-600 mr-1"></i> 新增試算品項：</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                        <input type="text" id="calc-item-name" placeholder="品項名稱 (如：A4影印紙)" class="text-xs border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        
+                        <select id="calc-dept" class="text-xs border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="行政總務">行政總務</option>
+                            <option value="資訊處">資訊處</option>
+                            <option value="工務/機電">工務/機電</option>
+                            <option value="衛材資材">衛材資材</option>
+                            <option value="膳食營理">膳食營理</option>
+                        </select>
+
+                        <input type="number" id="calc-amount" placeholder="金額 (NT$)" class="text-xs border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+
+                        <select id="calc-is-green" class="text-xs border border-slate-300 rounded-lg p-2 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="YES">✅ 具有效綠色標章</option>
+                            <option value="NO">❌ 無綠色標章</option>
+                        </select>
+
+                        <button onclick="addSimulatedItem()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold py-2 px-4 rounded-lg shadow transition">
+                            新增至列表
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase tracking-wider border-b border-slate-200">
+                            <tr>
+                                <th class="py-2.5 px-3">品項名稱</th>
+                                <th class="py-2.5 px-3">歸屬部門</th>
+                                <th class="py-2.5 px-3">金額 (NT$)</th>
+                                <th class="py-2.5 px-3">綠色產品狀態</th>
+                                <th class="py-2.5 px-3 text-center">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calc-table-body" class="divide-y divide-slate-200 text-slate-600">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Benchmark Target Alert -->
+                <div id="benchmark-alert" class="p-4 rounded-xl border text-xs flex items-center justify-between">
+                    <!-- Status dynamic -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-xs py-6 border-t border-slate-700 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="font-bold text-slate-200">醫療財團法人徐有庠先生醫學基金會亞東紀念醫院</span>
+                <span class="ml-2">總務處 / 永續發展辦公室 編製</span>
+            </div>
+            <div class="flex items-center space-x-4 text-slate-400">
+                <span><i class="fas fa-phone mr-1"></i> (02) 8966-7000</span>
+                <span><i class="fas fa-envelope mr-1"></i> greenprocurement@femh.org.tw</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Code -->
+    <script>
+        // Data Store for Procurement Matrix
+        const procurementMatrix = [
+            { dept: '資訊 / 總務', item: '電腦主機、顯示器、印表機、伺服器', cert: '環保標章、節能標章', type: '一、三類標章' },
+            { dept: '行政 / 辦公', item: '影印紙、公文袋、再生紙製品、碳粉匣', cert: '環保標章（優先採購再生紙與回收碳粉匣）', type: '第一類標章' },
+            { dept: '機電 / 總務', item: '燈具（LED）、冷氣空調、冰水主機、飲水機', cert: '節能標章、省水標章、環保標章', type: '三類標章' },
+            { dept: '清潔 / 衛浴', item: '洗手乳、環境清潔劑、捲筒衛生紙、擦手紙', cert: '環保標章（無毒、生物可分解、再生紙漿）', type: '第一類標章' },
+            { dept: '營建 / 修繕', item: '油漆、防滑地磚、吸音板、衛浴設備', cert: '綠建材標章、省水標章（金級省水）', type: '三類標章' },
+            { dept: '營養 / 膳食', item: '病患餐、員工餐廳食材、會議餐盒', cert: '有機農產品標章、CAS標章、環保餐廳供餐', type: '三類/服務' },
+            { dept: '差旅 / 活動', item: '員工教育訓練、外部研討會住宿與場地', cert: '環保標章旅宿、綠色旅遊行程', type: '綠色服務' },
+            { dept: '車輛管理', item: '公務車、社區巡迴醫療車', cert: '電動車或低污染汽油混合車（含節能標章）', type: '三類標章' }
+        ];
+
+        // Templates Data
+        const templatesData = {
+            'rfp': `【規範名稱】亞東紀念醫院供應商綠色採購評選特別規範
+
+1. 本院永續政策：
+   本院積極推動 ESG 永續發展與環境保護，優先採購具備環境部認可之「環保標章」、「節能標章」、「省水標章」、「綠建材標章」及「碳足跡標籤」等綠色產品與服務。
+
+2. 評選加分機制（評選權重 5%~10%）：
+   • 廠商所提供之投標品項若具備上述有效綠色標章者，於「產品品質與規格」或「永續評核」項目給予特別加分。
+   • 廠商若能提供 ISO 14064-1（溫室氣體盤查）或 ISO 14067（產品碳足跡）等第三方驗證聲明書，或承諾採用減塑/循環包材配送，將納入評選加分考量。
+
+3. 證明文件檢附：
+   投標時須隨附有效之標章證書影本；若證書於履約期間到期，廠商須負責辦理續約或提供同等效力之最新證書。`,
+
+            'contract': `第 X 條：綠色採購與環保承諾
+
+1. 標章真實性保障：
+   乙方保證提供予甲方之綠色採購品項，於交貨及履約期間均具備政府主管機關認可且合法有效之綠色標章（如環保標章、節能標章等）。若因標章過期、撤銷或偽造導致甲方無法進行綠色採購申報，乙方應負擔相關補正責任，並賠償甲方因此受有之損失。
+
+2. 包材減量與回收：
+   乙方於產品運輸與交貨過程中，應儘量採用可回收利用之包裝材質，並減少過度包裝與一次性塑膠之使用。
+
+3. 溫室氣體資訊提供：
+   應甲方配合環境法規或 ESG 報告揭露需求，乙方應盡力配合提供產品相關之碳排放數據或製造環保證明文件。`,
+
+            'supplier-letter': `【信件主旨】亞東紀念醫院綠色供應鏈倡議暨綠色產品標章證明提供配合告知函
+
+尊敬的合作供應商 寶號：
+
+您好！
+感謝貴公司長期以來對醫療財團法人徐有庠先生醫學基金會亞東紀念醫院（以下簡稱本院）之支持與配合。
+
+作為專業醫療機構，亞東醫院不僅致力於提供高品質之醫療服務，亦積極回應全球氣候變遷與台灣 2050 淨零轉型目標。本院正全面推動 ESG 永續發展與環境部「綠色採購」政策，期望與各位合作夥伴共同建構低碳、無毒、永續之綠色醫療供應鏈。
+
+為達成上述目標並配合政府綠色採購申報作業，本院特別敬告並請貴公司配合以下事項：
+
+1. 優先提供綠色標章產品：
+   於產品報價、投標或規格推薦時，請優先提供具備政府認可之「環保標章」、「節能標章」、「省水標章」、「綠建材標章」、「碳足跡標籤」等綠色認證產品。
+
+2. 主動檢附有效標章證明：
+   若貴公司供應予本院之品項具備上述綠色標章，請於報價時主動檢附有效之標章證書影本，並於報價單與發票明細中明確標示產品之品牌、完整型號及標章證書字號，以利本院進行核對與政府平台申報。
+
+3. 注意標章證書有效期限：
+   請確保提供予本院之標章證書於履約及交貨期間均在有效期限內。若證書即將到期，請於展延後主動提供最新證書備查。
+
+4. 共同推動包材減量與低碳轉型：
+   本院鼓勵合作夥伴採用簡約、可回收利用或循環包材進行產品配送，並積極推動 ISO 14064-1 組織溫室氣體盤查或 ISO 14067 產品碳足跡驗證。具備上述永續作為之供應商，將於本院未來之採購評選與續約評核中享有優先評選加分優勢。
+
+我們深信，永續發展需要醫療機構與供應鏈夥伴的攜手努力。期待與貴公司繼續保持緊密的合作關係，共同打造綠色永續的健康醫療環境！
+
+若對本告知函內容或綠色標章資料提供有任何疑問，歡迎隨時與本院採購/總務窗口聯繫。
+
+順頌 商祺
+
+亞東紀念醫院 總務處 / 永續發展辦公室 敬啟
+日期：2026年 08 月 27 日
+聯絡電話：(02) 8966-7000 分機 ____
+電子郵件：greenprocurement@femh.org.tw`
+        };
+
+        // ERP Stages Text
+        const erpStages = {
+            'A': {
+                badge: '階段 A：請購單位建立請購單時',
+                html: `
+                    <div class="bg-amber-950/40 border border-amber-600/50 p-4 rounded-lg space-y-2">
+                        <div class="text-amber-400 font-bold flex items-center gap-2">
+                            <i class="fas fa-lightbulb"></i> 💡 系統提示 Pop-up（當品項涉及辦公耗材、IT設備、家電或工程資材）：
+                        </div>
+                        <div class="text-slate-200 text-xs leading-relaxed pl-2 space-y-1">
+                            <p class="font-semibold text-emerald-400">【亞東醫院永續提醒】</p>
+                            <p>您正在請購之品項「<span class="text-yellow-300 underline">[系統帶入品名]</span>」屬於本院優先綠色採購範疇。</p>
+                            <ol class="list-decimal list-inside text-slate-300 space-y-0.5">
+                                <li>請優先選擇具備<strong class="text-emerald-300">「環保標章 / 節能標章 / 省水標章」</strong>之綠色產品。</li>
+                                <li>若廠商提供綠色產品，請於下方「綠色採購註記」欄位勾選並填入<strong class="text-emerald-300">標章證書字號</strong>。</li>
+                                <li>若因特殊醫療或規格需求選擇非綠色品項，請於備註欄說明理由（如：無適用綠色標章產品、專利規格限制等）。</li>
+                            </ol>
+                            <div class="pt-2 flex items-center gap-4 text-[11px] text-slate-400">
+                                <span>( [✓] 勾選：已選擇綠色品項 )</span>
+                                <span>( [ ] 勾選：非綠色品項，原因如備註 )</span>
+                            </div>
+                        </div>
+                    </div>`
+            },
+            'B': {
+                badge: '階段 B：資材/採購部門審核時',
+                html: `
+                    <div class="bg-rose-950/40 border border-rose-600/50 p-4 rounded-lg space-y-2">
+                        <div class="text-rose-400 font-bold flex items-center gap-2">
+                            <i class="fas fa-triangle-exclamation"></i> ⚠️ 系統警示（當請購單勾選綠色產品但證書字號空白時）：
+                        </div>
+                        <div class="text-slate-200 text-xs leading-relaxed pl-2 space-y-1">
+                            <p class="font-semibold text-rose-300">【採購防呆提示】</p>
+                            <p>本單據已標註為綠色產品，但尚未輸入「<span class="text-yellow-300">標章證書字號</span>」。</p>
+                            <p class="text-slate-300">請於詢價/比價階段向供應商索取<strong class="text-emerald-300">有效期限內</strong>之標章證明文件，並登錄系統，以確保後續可順利進行環境部綠色申報。</p>
+                        </div>
+                    </div>`
+            },
+            'C': {
+                badge: '階段 C：驗收與會計報支時',
+                html: `
+                    <div class="bg-sky-950/40 border border-sky-600/50 p-4 rounded-lg space-y-2">
+                        <div class="text-sky-400 font-bold flex items-center gap-2">
+                            <i class="fas fa-print"></i> 📌 系統列印提醒（列印請購驗收單時於頁尾顯示）：
+                        </div>
+                        <div class="text-slate-200 text-xs leading-relaxed pl-2 space-y-1">
+                            <p class="font-semibold text-sky-300">【綠色採購憑證歸檔提醒】</p>
+                            <p>本筆採購金額將計入本院綠色採購績效。</p>
+                            <p class="text-slate-300">請請購/驗收人員於報支時，務必檢附<strong class="text-emerald-300">「標章證書影本」</strong>及<strong class="text-emerald-300">「註明完整型號之發票/收據」</strong>，並移交總務處申報窗口。</p>
+                        </div>
+                    </div>`
+            }
+        };
+
+        // Calculator Items Initial Data
+        let calculatorItems = [
+            { id: 1, name: '回收紙影印紙 70g (A4)', dept: '行政總務', amount: 85000, isGreen: 'YES' },
+            { id: 2, name: '節能等級電腦主機', dept: '資訊處', amount: 320000, isGreen: 'YES' },
+            { id: 3, name: '辦公區公務用燈具', dept: '工務/機電', amount: 120000, isGreen: 'NO' },
+            { id: 4, name: '綠建材無毒油漆工程', dept: '工務/機電', amount: 150000, isGreen: 'YES' }
+        ];
+
+        let currentActiveTemplate = 'rfp';
+        let currentErpStageKey = 'A';
+
+        // Window Onload Initialization
+        window.onload = function() {
+            renderProcurementTable(procurementMatrix);
+            switchErpStage('A');
+            switchTemplate('rfp');
+            renderCalculator();
+            updateChecklistProgress();
+        };
+
+        // Tab Switching
+        function switchTab(tabKey) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            document.getElementById(`content-${tabKey}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabKey}`);
+            activeBtn.classList.add('active-tab');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        }
+
+        // Render Procurement Table
+        function renderProcurementTable(data) {
+            const tbody = document.getElementById('procurement-table-body');
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">無符合條件之品項</td></tr>`;
+                return;
+            }
+            data.forEach((row, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = idx % 2 === 0 ? 'bg-white hover:bg-slate-50' : 'bg-slate-50/50 hover:bg-slate-100/50';
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-emerald-800">${row.dept}</td>
+                    <td class="py-3 px-4 text-slate-800 font-medium">${row.item}</td>
+                    <td class="py-3 px-4 text-slate-700">${row.cert}</td>
+                    <td class="py-3 px-4">
+                        <span class="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
+                            ${row.type}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Filter Procurement Table
+        function filterProcurementTable() {
+            const search = document.getElementById('procurement-search').value.toLowerCase().trim();
+            const dept = document.getElementById('department-filter').value;
+
+            const filtered = procurementMatrix.filter(row => {
+                const matchDept = (dept === 'ALL' || row.dept === dept);
+                const matchSearch = row.item.toLowerCase().includes(search) ||
+                                    row.dept.toLowerCase().includes(search) ||
+                                    row.cert.toLowerCase().includes(search);
+                return matchDept && matchSearch;
+            });
+            renderProcurementTable(filtered);
+        }
+
+        // Checklist Progress Calculation
+        function updateChecklistProgress() {
+            const checkboxes = document.querySelectorAll('.chk-item');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+            checkboxes.forEach(chk => {
+                if (chk.checked) checkedCount++;
+            });
+            const ratio = Math.round((checkedCount / total) * 100);
+
+            document.getElementById('checklist-progress-bar').style.width = `${ratio}%`;
+            document.getElementById('checklist-progress-text').innerText = `${checkedCount} / ${total} (${ratio}%)`;
+        }
+
+        function resetChecklist() {
+            document.querySelectorAll('.chk-item').forEach(chk => chk.checked = false);
+            updateChecklistProgress();
+            showToast('自我檢核表已重置', 'info');
+        }
+
+        function copyChecklistResult() {
+            const checkboxes = document.querySelectorAll('.chk-item');
+            let checkedCount = 0;
+            checkboxes.forEach(chk => { if (chk.checked) checkedCount++; });
+            const summary = `【亞東紀念醫院 綠色採購自我檢核結果】\n完成進度：${checkedCount} / 8 項 (${Math.round((checkedCount/8)*100)}%)\n檢核時間：${new Date().toLocaleString('zh-TW')}`;
+            copyToClipboard(summary, '檢核結果摘要已成功複製至剪貼簿！');
+        }
+
+        // ERP Stage Switcher
+        function switchErpStage(stageKey) {
+            currentErpStageKey = stageKey;
+            document.querySelectorAll('.erp-stage-btn').forEach(btn => {
+                btn.className = 'erp-stage-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+            });
+            const activeBtn = document.getElementById(`btn-erp-${stageKey}`);
+            activeBtn.className = 'erp-stage-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white';
+
+            const stageData = erpStages[stageKey];
+            document.getElementById('erp-current-badge').innerText = stageData.badge;
+            document.getElementById('erp-display-area').innerHTML = stageData.html;
+        }
+
+        function copyCurrentErpPrompt() {
+            const stageData = erpStages[currentErpStageKey];
+            // Strip HTML tags for clean clipboard text
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = stageData.html;
+            const plainText = tempDiv.innerText || tempDiv.textContent;
+            copyToClipboard(plainText, `階段 ${currentErpStageKey} ERP 提示文案已複製！`);
+        }
+
+        // Template Switcher
+        function switchTemplate(tplKey) {
+            currentActiveTemplate = tplKey;
+            document.querySelectorAll('.tpl-btn').forEach(btn => {
+                btn.className = 'tpl-btn p-3 rounded-xl border border-slate-200 text-left hover:border-emerald-400 transition';
+                const chevron = btn.querySelector('.fa-chevron-right');
+                if (chevron) chevron.className = 'fas fa-chevron-right text-slate-400';
+            });
+
+            const activeBtn = document.getElementById(`btn-tpl-${tplKey}`);
+            activeBtn.className = 'tpl-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition';
+            const chevron = activeBtn.querySelector('.fa-chevron-right');
+            if (chevron) chevron.className = 'fas fa-chevron-right text-emerald-600';
+
+            const titles = {
+                'rfp': '1. 投標須知與需求說明書（RFP）文案範本',
+                'contract': '2. 採購合約綠色條款範本',
+                'supplier-letter': '3. 給供應商之綠色採購告知信函範本'
+            };
+
+            document.getElementById('tpl-title-display').innerText = titles[tplKey];
+            document.getElementById('tpl-content-display').innerText = templatesData[tplKey];
+        }
+
+        function copyActiveTemplate() {
+            const text = templatesData[currentActiveTemplate];
+            copyToClipboard(text, '範本內容已成功複製！可貼上至文件中編輯。');
+        }
+
+        // Calculator Logic
+        function renderCalculator() {
+            const tbody = document.getElementById('calc-table-body');
+            tbody.innerHTML = '';
+
+            let totalAmt = 0;
+            let greenAmt = 0;
+
+            calculatorItems.forEach(item => {
+                totalAmt += item.amount;
+                if (item.isGreen === 'YES') greenAmt += item.amount;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-3 font-medium text-slate-800">${item.name}</td>
+                    <td class="py-2.5 px-3 text-slate-600">${item.dept}</td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800">$ ${item.amount.toLocaleString()}</td>
+                    <td class="py-2.5 px-3">
+                        ${item.isGreen === 'YES' 
+                            ? '<span class="bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2 py-0.5 rounded">✅ 綠色產品</span>' 
+                            : '<span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2 py-0.5 rounded">❌ 一般採購</span>'}
+                    </td>
+                    <td class="py-2.5 px-3 text-center">
+                        <button onclick="removeSimulatedItem(${item.id})" class="text-red-500 hover:text-red-700 text-xs">
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            const ratio = totalAmt > 0 ? ((greenAmt / totalAmt) * 100).toFixed(1) : 0;
+
+            document.getElementById('stat-total-amount').innerText = `$ ${totalAmt.toLocaleString()}`;
+            document.getElementById('stat-green-amount').innerText = `$ ${greenAmt.toLocaleString()}`;
+            document.getElementById('stat-green-ratio').innerText = `${ratio} %`;
+
+            const alertBox = document.getElementById('benchmark-alert');
+            if (ratio >= 50) {
+                alertBox.className = 'p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs flex items-center justify-between';
+                alertBox.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-circle-check text-emerald-600 text-base"></i>
+                        <span><strong>申報績效評核：優秀 (達到 50% 以上目標)！</strong> 目前採購組合符合環境部綠色採購績優評選標準。</span>
+                    </div>
+                    <span class="bg-emerald-700 text-white font-bold px-2.5 py-1 rounded text-[11px]">績優單位標準</span>
+                `;
+            } else if (ratio >= 30) {
+                alertBox.className = 'p-4 rounded-xl border border-teal-300 bg-teal-50 text-teal-900 text-xs flex items-center justify-between';
+                alertBox.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-triangle-exclamation text-teal-600 text-base"></i>
+                        <span><strong>申報績效評核：良好 (達成率 ${ratio}%)。</strong> 已達基本門檻，建議持續提高影印紙與資訊設備綠色採購比率以衝刺標竿。</span>
+                    </div>
+                    <span class="bg-teal-700 text-white font-bold px-2.5 py-1 rounded text-[11px]">達標良好</span>
+                `;
+            } else {
+                alertBox.className = 'p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs flex items-center justify-between';
+                alertBox.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-circle-exclamation text-amber-600 text-base"></i>
+                        <span><strong>申報績效評核：需加強 (達成率 ${ratio}%)。</strong> 低於 30% 基本檢核目標，請審視一般採購品項是否能替換為綠色標章產品。</span>
+                    </div>
+                    <span class="bg-amber-600 text-white font-bold px-2.5 py-1 rounded text-[11px]">優先輔導</span>
+                `;
+            }
+        }
+
+        function addSimulatedItem() {
+            const name = document.getElementById('calc-item-name').value.trim();
+            const dept = document.getElementById('calc-dept').value;
+            const amount = parseFloat(document.getElementById('calc-amount').value);
+            const isGreen = document.getElementById('calc-is-green').value;
+
+            if (!name || isNaN(amount) || amount <= 0) {
+                showToast('請輸入有效的品項名稱與金額！', 'error');
+                return;
+            }
+
+            const newItem = {
+                id: Date.now(),
+                name: name,
+                dept: dept,
+                amount: amount,
+                isGreen: isGreen
+            };
+
+            calculatorItems.push(newItem);
+            renderCalculator();
+
+            // Reset Form Inputs
+            document.getElementById('calc-item-name').value = '';
+            document.getElementById('calc-amount').value = '';
+            showToast('新採購品項已新增至試算列表！', 'success');
+        }
+
+        function removeSimulatedItem(id) {
+            calculatorItems = calculatorItems.filter(item => item.id !== id);
+            renderCalculator();
+            showToast('已移除該品項', 'info');
+        }
+
+        // Clipboard Copy Helper Function
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg, 'success');
+                }).catch(() => {
+                    fallbackCopy(text, successMsg);
+                });
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (err) {
+                showToast('複製失敗，請手動複製文字', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Custom Toast Notification System (Replacing alert)
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+
+            if (type === 'success') {
+                toastIcon.className = 'fas fa-check-circle text-emerald-400 text-lg';
+            } else if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle text-rose-400 text-lg';
+            } else {
+                toastIcon.className = 'fas fa-info-circle text-sky-400 text-lg';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
